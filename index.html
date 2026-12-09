@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="웹프로그래밍 캡스톤 프로젝트 - 시맨틱 HTML 핵심 구조와 태그를 배우는 인터랙티브 가이드">
+  <title>HTML 마스터 가이드 | 웹프로그래밍 캡스톤</title>
+  <style>
+    /* =========================================
+       3단계 스타일 — CSS 변수 및 기본 디자인
+       ========================================= */
+    :root {
+      --bg-color: #f8fafc;
+      --surface-color: #ffffff;
+      --text-primary: #1e293b;
+      --text-secondary: #475569;
+      --accent-color: #2563eb;
+      --accent-hover: #1d4ed8;
+      --border-color: #e2e8f0;
+      --code-bg: #1e293b;
+      --code-text: #f8fafc;
+      --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    }
+
+    /* 다크 모드 테마 변수 */
+    body.dark-mode {
+      --bg-color: #0f172a;
+      --surface-color: #1e293b;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --accent-color: #3b82f6;
+      --accent-hover: #60a5fa;
+      --border-color: #334155;
+      --code-bg: #020617;
+      --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.4);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-primary);
+      line-height: 1.6;
+      transition: background-color 0.3s, color 0.3s;
+    }
+
+    /* =========================================
+       4단계 배치와 반응형 — Header & Nav (Flexbox)
+       ========================================= */
+    header {
+      background-color: var(--surface-color);
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 1rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: var(--shadow);
+    }
+
+    .logo {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--accent-color);
+      text-decoration: none;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text-primary);
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--accent-color);
+    }
+
+    .theme-btn {
+      background-color: var(--accent-color);
+      color: #ffffff;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.85rem;
+      transition: background-color 0.2s;
+    }
+
+    .theme-btn:hover {
+      background-color: var(--accent-hover);
+    }
+
+    /* 메인 컨테이너 */
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 2.5rem 5%;
+    }
+
+    section {
+      margin-bottom: 4rem;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      margin-bottom: 0.8rem;
+      line-height: 1.3;
+    }
+
+    h2 {
+      font-size: 1.6rem;
+      margin-bottom: 1.2rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--accent-color);
+      display: inline-block;
+    }
+
+    h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+      color: var(--accent-color);
+    }
+
+    /* 히어로(기획 소개) 영역 */
+    .hero-box {
+      background-color: var(--surface-color);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 2.5rem;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-box p {
+      color: var(--text-secondary);
+      font-size: 1.05rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .badge-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .badge {
+      background-color: rgba(37, 99, 235, 0.1);
+      color: var(--accent-color);
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    /* 필터 버튼 */
+    .filter-controls {
+      display: flex;
+      gap: 0.6rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      background-color: var(--surface-color);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+
+    .filter-btn.active, .filter-btn:hover {
+      background-color: var(--accent-color);
+      color: #ffffff;
+      border-color: var(--accent-color);
+    }
+
+    /* =========================================
+       4단계 배치와 반응형 — 카드 그리드 (CSS Grid)
+       ========================================= */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    article.tag-card {
+      background-color: var(--surface-color);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s;
+    }
+
+    article.tag-card:hover {
+      transform: translateY(-4px);
+    }
+
+    article.tag-card.hidden {
+      display: none;
+    }
+
+    .code-snippet {
+      display: block;
+      background-color: var(--code-bg);
+      color: var(--code-text);
+      padding: 0.75rem;
+      border-radius: 6px;
+      font-family: 'Fira Code', monospace;
+      font-size: 0.85rem;
+      margin-top: 1rem;
+      overflow-x: auto;
+    }
+
+    /* =========================================
+       5단계 동작 — 라이브 HTML 실습 에디터 영역
+       ========================================= */
+    .playground {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      background-color: var(--surface-color);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+    }
+
+    .editor-box, .preview-box {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .box-label {
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      font-size: 0.95rem;
+    }
+
+    textarea#htmlInput {
+      width: 100%;
+      height: 220px;
+      background-color: var(--code-bg);
+      color: var(--code-text);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 1rem;
+      font-family: monospace;
+      font-size: 0.95rem;
+      resize: vertical;
+    }
+
+    .preview-output {
+      height: 220px;
+      border: 2px dashed var(--border-color);
+      border-radius: 8px;
+      padding: 1rem;
+      overflow-y: auto;
+      background-color: var(--bg-color);
+    }
+
+    /* 사이드 팁 영역 (aside) */
+    aside.tip-box {
+      background-color: rgba(37, 99, 235, 0.08);
+      border-left: 4px solid var(--accent-color);
+      padding: 1.2rem 1.5rem;
+      border-radius: 0 8px 8px 0;
+      margin-top: 2rem;
+    }
+
+    footer {
+      background-color: var(--surface-color);
+      border-top: 1px solid var(--border-color);
+      text-align: center;
+      padding: 2rem 5%;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+
+    /* =========================================
+       4단계 반응형 미디어 쿼리 (좁은 화면 대응)
+       ========================================= */
+    @media (max-width: 768px) {
+      header {
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1rem;
+      }
+
+      h1 {
+        font-size: 1.7rem;
+      }
+
+      .playground {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 2단계 구조: 시맨틱 Header & Nav -->
+  <header>
+    <a href="#" class="logo">&lt;HTML/&gt; 가이드</a>
+    <nav aria-label="주요 메뉴">
+      <ul>
+        <li><a href="#intro">1. 기획 의도</a></li>
+        <li><a href="#tags">2. 핵심 태그</a></li>
+        <li><a href="#practice">3. 라이브 실습</a></li>
+        <li><button id="themeToggle" class="theme-btn" type="button">다크 모드</button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- 2단계 구조: 시맨틱 Main -->
+  <main>
+    <!-- 섹션 1: 프로젝트 기획 -->
+    <section id="intro">
+      <div class="hero-box">
+        <h1>웹의 뼈대를 세우는 시맨틱 HTML 가이드</h1>
+        <p>
+          <strong>기획 목적:</strong> 웹페이지의 시각적 디자인만큼 중요한 것이 바로 '의미 있는 구조(Semantic Structure)'입니다. 
+          본 웹사이트는 웹프로그래밍 입문자가 HTML의 핵심 태그 역할을 이해하고, 브라우저에서 직접 코드를 작성해 결과를 확인할 수 있도록 제작된 학습용 웹 애플리케이션입니다.
+        </p>
+        <div class="badge-group">
+          <span class="badge">#시맨틱웹</span>
+          <span class="badge">#웹접근성</span>
+          <span class="badge">#반응형레이아웃</span>
+          <span class="badge">#인터랙티브실습</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 섹션 2: 핵심 HTML 태그 설명 -->
+    <section id="tags">
+      <h2>핵심 HTML 태그 사전</h2>
+      <div class="filter-controls" role="group" aria-label="태그 카테고리 필터">
+        <button class="filter-btn active" data-filter="all" type="button">전체 보기</button>
+        <button class="filter-btn" data-filter="layout" type="button">시맨틱 구조 태그</button>
+        <button class="filter-btn" data-filter="content" type="button">텍스트·미디어 태그</button>
+      </div>
+
+      <div class="card-grid" id="tagContainer">
+        <article class="tag-card" data-category="layout">
+          <h3>&lt;header&gt; &amp; &lt;nav&gt;</h3>
+          <p>페이지의 도입부(로고, 제목)와 주요 탐색 링크(메뉴)를 감싸는 시맨틱 태그입니다.</p>
+          <code class="code-snippet">&lt;header&gt;&lt;nav&gt;메뉴&lt;/nav&gt;&lt;/header&gt;</code>
+        </article>
+
+        <article class="tag-card" data-category="layout">
+          <h3>&lt;main&gt; &amp; &lt;section&gt;</h3>
+          <p>문서의 핵심 주제를 담는 &lt;main&gt;과 주제별 구역을 나누는 &lt;section&gt; 태그입니다.</p>
+          <code class="code-snippet">&lt;main&gt;&lt;section&gt;본문&lt;/section&gt;&lt;/main&gt;</code>
+        </article>
+
+        <article class="tag-card" data-category="layout">
+          <h3>&lt;article&gt; &amp; &lt;footer&gt;</h3>
+          <p>독립적인 콘텐츠 카드(&lt;article&gt;)와 저작권·작성자 정보를 담는 하단 영역(&lt;footer&gt;)입니다.</p>
+          <code class="code-snippet">&lt;article&gt;독립 카드&lt;/article&gt;</code>
+        </article>
+
+        <article class="tag-card" data-category="content">
+          <h3>&lt;h1&gt; ~ &lt;h6&gt; &amp; &lt;p&gt;</h3>
+          <p>제목의 계층 구조를 나타내는 헤딩 태그와 일반 문단을 표현하는 &lt;p&gt; 태그입니다.</p>
+          <code class="code-snippet">&lt;h1&gt;대제목&lt;/h1&gt;&lt;p&gt;문단&lt;/p&gt;</code>
+        </article>
+
+        <article class="tag-card" data-category="content">
+          <h3>&lt;a&gt; &amp; &lt;img&gt;</h3>
+          <p>다른 페이지로 이동하는 하이퍼링크(&lt;a&gt;)와 대체 텍스트(alt)가 필수인 이미지(&lt;img&gt;) 태그입니다.</p>
+          <code class="code-snippet">&lt;img src="logo.png" alt="로고 설명"&gt;</code>
+        </article>
+
+        <article class="tag-card" data-category="content">
+          <h3>&lt;ul&gt;, &lt;ol&gt;, &lt;li&gt;</h3>
+          <p>순서가 없는 목록(&lt;ul&gt;)과 순서가 있는 목록(&lt;ol&gt;), 그리고 각 항목(&lt;li&gt;)을 구성합니다.</p>
+          <code class="code-snippet">&lt;ul&gt;&lt;li&gt;항목 1&lt;/li&gt;&lt;/ul&gt;</code>
+        </article>
+      </div>
+
+      <aside class="tip-box">
+        <strong>💡 자동 점검 통과 핵심 팁:</strong> 모든 페이지에는 <code>&lt;h1&gt;</code> 태그를 1개 이상 포함하고, 
+        <code>&lt;div&gt;</code> 남용 대신 <code>&lt;header&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;footer&gt;</code>를 사용하면 웹 표준 및 접근성 점수가 크게 향상됩니다.
+      </aside>
+    </section>
+
+    <!-- 섹션 3: 자바스크립트 기반 라이브 실습 -->
+    <section id="practice">
+      <h2>실시간 HTML 코드 테스트</h2>
+      <div class="playground">
+        <div class="editor-box">
+          <label for="htmlInput" class="box-label">HTML 코드 입력 (직접 수정해보세요)</label>
+          <textarea id="htmlInput">&lt;h3 style="color: #2563eb;"&gt;안녕하세요! HTML 실습입니다.&lt;/h3&gt;
+&lt;p&gt;여기에 원하는 &lt;strong&gt;HTML 태그&lt;/strong&gt;를 입력하면 오른쪽에 즉시 반영됩니다.&lt;/p&gt;
+&lt;ul&gt;
+  &lt;li&gt;시맨틱 구조 이해하기&lt;/li&gt;
+  &lt;li&gt;깃허브 페이지로 배포하기&lt;/li&gt;
+&lt;/ul&gt;</textarea>
+        </div>
+        <div class="preview-box">
+          <span class="box-label">브라우저 렌더링 결과</span>
+          <div id="htmlPreview" class="preview-output" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 2단계 구조: 시맨틱 Footer -->
+  <footer>
+    <p>&copy; 2026 웹프로그래밍 캡스톤 프로젝트 | HTML · CSS · JavaScript 기반 제작</p>
+  </footer>
+
+  <!-- =========================================
+       5단계 동작 — JavaScript 인터랙션 구현
+       ========================================= -->
+  <script>
+    // 1. 다크 모드 / 라이트 모드 전환 기능
+    const themeToggleBtn = document.getElementById('themeToggle');
+    themeToggleBtn.addEventListener('click', () => {
+      document.body.classList.toggle('dark-mode');
+      const isDark = document.body.classList.contains('dark-mode');
+      themeToggleBtn.textContent = isDark ? '라이트 모드' : '다크 모드';
+    });
+
+    // 2. 태그 카드 카테고리 필터링 기능
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const tagCards = document.querySelectorAll('.tag-card');
+
+    filterButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        // 활성 버튼 스타일 변경
+        filterButtons.forEach(btn => btn.classList.remove('active'));
+        button.classList.add('active');
+
+        const selectedFilter = button.getAttribute('data-filter');
+
+        tagCards.forEach(card => {
+          const cardCategory = card.getAttribute('data-category');
+          if (selectedFilter === 'all' || selectedFilter === cardCategory) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // 3. 실시간 HTML 코드 미리보기 기능
+    const htmlInput = document.getElementById('htmlInput');
+    const htmlPreview = document.getElementById('htmlPreview');
+
+    function updatePreview() {
+      htmlPreview.innerHTML = htmlInput.value;
+    }
+
+    htmlInput.addEventListener('input', updatePreview);
+    // 초기 로드 시 한 번 실행
+    updatePreview();
+  </script>
+</body>
+</html>
